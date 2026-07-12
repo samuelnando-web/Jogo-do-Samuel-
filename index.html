@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acentua! — O Jogo da Acentuação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- fundo decorativo -->
+<div class="bg-blobs" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="accent-mark am1">´</span>
+  <span class="accent-mark am2">`</span>
+  <span class="accent-mark am3">^</span>
+  <span class="accent-mark am4">´</span>
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ================= TELA INICIAL ================= -->
+<section id="screen-inicio" class="screen active">
+  <div class="card-hero">
+    <div class="hero-badge">Jogo de tabuleiro • 2 jogadores</div>
+    <h1 class="logo-title">Acentu<span class="accent-a">á</span>!</h1>
+    <p class="hero-sub">A trilha da acentuação gráfica: agudo, grave e circunflexo — quem domina as regras, chega primeiro ao topo do quadro.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="btn-jogar">▶ Jogar agora</button>
+      <button class="btn btn-ghost" id="btn-como-jogar">Como jogar</button>
+      <button class="btn btn-ghost" id="btn-config">Configurações</button>
+      <button class="btn btn-ghost" id="btn-creditos">Créditos</button>
+    </div>
+    <div class="hero-stats">
+      <div><strong id="stat-perguntas">—</strong><span>perguntas no banco</span></div>
+      <div><strong>100</strong><span>casas no tabuleiro</span></div>
+      <div><strong>~35</strong><span>minutos por partida</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO JOGAR ================= -->
+<section id="screen-como-jogar" class="screen">
+  <div class="card-panel">
+    <h2>Como jogar</h2>
+    <div class="rules-grid">
+      <div class="rule-item"><span class="rule-icon">🎲</span><div><h3>1. Jogue o dado</h3><p>Na sua vez, clique no dado para andar de 1 a 6 casas pela trilha.</p></div></div>
+      <div class="rule-item"><span class="rule-icon">🔵</span><div><h3>2. Responda perguntas</h3><p>Caiu numa casa pergunta? Responda sobre acentuação antes do tempo acabar.</p></div></div>
+      <div class="rule-item"><span class="rule-icon">🟡🔴</span><div><h3>3. Casas especiais</h3><p>Bônus, armadilhas, revisão e eventos podem te fazer avançar, voltar ou repetir a vez.</p></div></div>
+      <div class="rule-item"><span class="rule-icon">🔁</span><div><h3>4. Passe o dispositivo</h3><p>Depois da sua rodada, entregue a vez para o outro jogador.</p></div></div>
+      <div class="rule-item"><span class="rule-icon">📈</span><div><h3>5. Dificuldade crescente</h3><p>Perto do fim do tabuleiro as perguntas ficam mais difíceis — e valem mais pontos.</p></div></div>
+      <div class="rule-item"><span class="rule-icon">🏆</span><div><h3>6. Chegue ao topo</h3><p>O primeiro a alcançar a casa 100 vence, mas quem tiver mais pontos leva o troféu de Mestre da Gramática!</p></div></div>
+    </div>
+    <div class="legend">
+      <h3>Legenda das casas</h3>
+      <div class="legend-grid">
+        <div><span class="dot normal"></span>Normal</div>
+        <div><span class="dot pergunta"></span>Pergunta</div>
+        <div><span class="dot bonus"></span>Bônus</div>
+        <div><span class="dot armadilha"></span>Armadilha</div>
+        <div><span class="dot mestre"></span>Mestre da Gramática</div>
+        <div><span class="dot evento"></span>Evento</div>
+        <div><span class="dot revisao"></span>Revisão</div>
+        <div><span class="dot desafio"></span>Desafio Especial</div>
+        <div><span class="dot final"></span>Final</div>
+      </div>
+    </div>
+    <button class="btn btn-primary" data-back="inicio">Voltar</button>
+  </div>
+</section>
+
+<!-- ================= ESCOLHA DOS JOGADORES ================= -->
+<section id="screen-jogadores" class="screen">
+  <div class="card-panel">
+    <h2>Quem vai jogar?</h2>
+    <p class="muted">Digite o nome dos dois competidores.</p>
+    <div class="players-form">
+      <div class="player-input p1">
+        <span class="pawn-preview p1-color">🔴</span>
+        <input type="text" id="input-p1" maxlength="16" placeholder="Jogador 1">
+      </div>
+      <div class="player-input p2">
+        <span class="pawn-preview p2-color">🔵</span>
+        <input type="text" id="input-p2" maxlength="16" placeholder="Jogador 2">
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btn-iniciar-partida">Começar partida 🚀</button>
+    <button class="btn btn-ghost" data-back="inicio">Voltar</button>
+  </div>
+</section>
+
+<!-- ================= CONFIGURAÇÕES ================= -->
+<section id="screen-config" class="screen">
+  <div class="card-panel">
+    <h2>Configurações</h2>
+    <div class="config-list">
+      <label class="config-row"><span>🎵 Música de fundo</span><input type="checkbox" id="cfg-musica" checked></label>
+      <label class="config-row"><span>🔊 Efeitos sonoros</span><input type="checkbox" id="cfg-sons" checked></label>
+      <label class="config-row"><span>⏱️ Tempo por pergunta</span>
+        <select id="cfg-tempo">
+          <option value="20">20 segundos</option>
+          <option value="30" selected>30 segundos</option>
+          <option value="45">45 segundos</option>
+          <option value="0">Sem cronômetro</option>
+        </select>
+      </label>
+      <label class="config-row"><span>📏 Tamanho do tabuleiro</span>
+        <select id="cfg-tamanho">
+          <option value="80">80 casas (curta)</option>
+          <option value="100" selected>100 casas (padrão)</option>
+          <option value="120">120 casas (longa)</option>
+        </select>
+      </label>
+    </div>
+    <button class="btn btn-primary" data-back="inicio">Salvar e voltar</button>
+  </div>
+</section>
+
+<!-- ================= CRÉDITOS ================= -->
+<section id="screen-creditos" class="screen">
+  <div class="card-panel">
+    <h2>Créditos</h2>
+    <p>Acentuá! foi criado como um jogo de tabuleiro educativo sobre acentuação gráfica da Língua Portuguesa, para ajudar estudantes a praticar acento agudo, grave e circunflexo de forma divertida.</p>
+    <ul class="credits-list">
+      <li>🎨 Design e programação — HTML5, CSS3 e JavaScript puro</li>
+      <li>📚 Conteúdo pedagógico — regras oficiais de acentuação da Língua Portuguesa</li>
+      <li>🔊 Sons — sintetizados via Web Audio API</li>
+      <li>💜 Feito para duas pessoas jogarem juntas, no mesmo dispositivo</li>
+    </ul>
+    <button class="btn btn-primary" data-back="inicio">Voltar</button>
+  </div>
+</section>
+
+<!-- ================= TABULEIRO / JOGO ================= -->
+<section id="screen-jogo" class="screen">
+  <div class="game-layout">
+
+    <!-- topo: placar e status -->
+    <header class="game-topbar">
+      <div class="player-chip" id="chip-p1">
+        <span class="chip-pawn p1-color">🔴</span>
+        <div class="chip-info">
+          <span class="chip-name" id="name-p1">Jogador 1</span>
+          <span class="chip-score" id="score-p1">0 pts</span>
+        </div>
+      </div>
+
+      <div class="turn-indicator">
+        <span id="turn-label">Vez de</span>
+        <strong id="turn-player-name">Jogador 1</strong>
+        <div class="mini-stats">
+          <span id="mini-round">Rodada 1</span>
+          <span id="mini-time">00:00</span>
+        </div>
+      </div>
+
+      <div class="player-chip" id="chip-p2">
+        <span class="chip-pawn p2-color">🔵</span>
+        <div class="chip-info">
+          <span class="chip-name" id="name-p2">Jogador 2</span>
+          <span class="chip-score" id="score-p2">0 pts</span>
+        </div>
+      </div>
+
+      <button class="btn-icon" id="btn-mute" title="Música">🎵</button>
+    </header>
+
+    <div class="game-main">
+      <!-- tabuleiro -->
+      <div class="board-wrap">
+        <div class="board-progress-track">
+          <div class="progress-fill" id="progress-p1"></div>
+          <div class="progress-fill p2" id="progress-p2"></div>
+        </div>
+        <div id="board" class="board" role="grid" aria-label="Tabuleiro do jogo"></div>
+      </div>
+
+      <!-- painel lateral -->
+      <aside class="side-panel">
+        <div class="dice-zone">
+          <div id="dice" class="dice">
+            <div class="dice-face">⚀</div>
+          </div>
+          <button class="btn btn-primary btn-dice" id="btn-rolar">🎲 Jogar dado</button>
+          <div class="dice-hint" id="dice-hint">Clique para rolar</div>
+        </div>
+
+        <div class="stats-box">
+          <h3>Estatísticas</h3>
+          <div class="stats-grid" id="stats-grid">
+            <div><span>Casa</span><strong id="st-casa">0/100</strong></div>
+            <div><span>Acertos</span><strong id="st-acertos">0</strong></div>
+            <div><span>Erros</span><strong id="st-erros">0</strong></div>
+            <div><span>Aproveitamento</span><strong id="st-aprov">0%</strong></div>
+            <div><span>Sequência</span><strong id="st-sequencia">x1.0</strong></div>
+            <div><span>Perguntas restantes</span><strong id="st-restantes">—</strong></div>
+          </div>
+        </div>
+
+        <div class="log-box">
+          <h3>Últimos eventos</h3>
+          <ul id="log-list"></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODAL PERGUNTA ================= -->
+<div id="modal-pergunta" class="modal-overlay">
+  <div class="modal-card question-card">
+    <div class="question-top">
+      <span class="q-badge" id="q-categoria">Acento Agudo</span>
+      <span class="q-badge q-diff" id="q-dificuldade">Fácil</span>
+      <span class="q-points" id="q-pontos">+10</span>
+    </div>
+    <div class="q-timer-track"><div class="q-timer-fill" id="q-timer-fill"></div></div>
+    <h2 class="q-prompt" id="q-prompt">Pergunta...</h2>
+    <div class="q-options" id="q-options"></div>
+    <div class="q-feedback" id="q-feedback"></div>
+    <button class="btn btn-primary" id="btn-continuar-pergunta" style="display:none">Continuar</button>
+  </div>
+</div>
+
+<!-- ================= MODAL EVENTO / CASA ESPECIAL ================= -->
+<div id="modal-evento" class="modal-overlay">
+  <div class="modal-card event-card">
+    <div class="event-icon" id="ev-icon">🎁</div>
+    <h2 id="ev-titulo">Evento</h2>
+    <p id="ev-texto">Descrição do evento...</p>
+    <button class="btn btn-primary" id="btn-continuar-evento">Continuar</button>
+  </div>
+</div>
+
+<!-- ================= TELA FINAL ================= -->
+<section id="screen-final" class="screen">
+  <div class="card-panel final-panel">
+    <div class="trophy" id="trophy-anim">🏆</div>
+    <h2>Fim de jogo!</h2>
+    <h1 class="winner-name" id="winner-name">Vencedor</h1>
+    <div class="final-grid" id="final-grid"></div>
+    <div class="final-actions">
+      <button class="btn btn-primary" id="btn-jogar-novamente">🔁 Jogar novamente</button>
+      <button class="btn btn-ghost" data-back="inicio">Menu inicial</button>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
